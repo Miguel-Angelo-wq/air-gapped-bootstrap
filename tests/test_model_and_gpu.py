@@ -2,7 +2,11 @@ import cv2
 import torch
 from ultralytics import YOLO
 
+
+
 def main():
+    WIDTH = 1920
+    HEIGHT = 1080
     # 1. Verifica e exibe qual hardware está sendo usado
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     print("==============IMPORTANTE!!===============")
@@ -11,8 +15,11 @@ def main():
     # 2. Carrega o modelo YOLOv8 Nano (será baixado automaticamente na primeira vez)
     model = YOLO("yolov8n.pt")
 
+
     # 3. Inicia a captura de vídeo (0 é o padrão)
     cap = cv2.VideoCapture(0)
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
 
     if not cap.isOpened():
         print("Erro: Não foi possível acessar a câmera.")

@@ -1,8 +1,14 @@
 import cv2
 
+WIDTH = 1920
+HEIGHT = 1080
+
+
 def testar_camera():
     # 1. Inicia a captura de vídeo (O índice 0 é a câmera padrão)
     cap = cv2.VideoCapture(0)
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
 
     # 2. Verifica se o OpenCV conseguiu comunicação com o hardware
     if not cap.isOpened():
