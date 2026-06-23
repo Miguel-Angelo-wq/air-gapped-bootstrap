@@ -7,5 +7,6 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 
 
+echo "copie essa chave pública e adicione no github"
 cat ~/.ssh/id_ed25519.pub
 sleep 20
