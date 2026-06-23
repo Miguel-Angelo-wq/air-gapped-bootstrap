@@ -3,9 +3,9 @@ echo "Começando a configuração..."
 
 #=======Ferramentas importantes=======:
 ./packages/utils.sh
-./packages/pyenv.sh
-./packages/docker.sh
-./packages/vscode.sh
+#./packages/pyenv.sh
+#./packages/docker.sh
+#./packages/vscode.sh
 
 
 #=======Ambientes vistuais Python=====:
