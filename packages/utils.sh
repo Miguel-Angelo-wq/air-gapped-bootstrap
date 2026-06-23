@@ -3,6 +3,7 @@ sudo apt update
 #Utilitários comuns
 sudo apt install -y wget gpg apt-transport-https
 sudo apt install -y zip unzip xsel xclip curl 
+sudo apt install -y tmux
 
 #Navegação no terminal
 sudo apt install -y ranger
@@ -18,4 +19,12 @@ sudo apt install -y nodejs npm
 sudo apt install python3-neovim
 
 #C/C++
+sudo apt install -y make ninja-build gdb valgrind clang-format
 sudo apt install libopencv-dev g++ cmake
+sudo apt install -y libgtest-dev clang-tidy
+
+#Ferramentas de Rede
+sudo apt install -y htop net-tools nmap openssh-server sshpass
+
+#Comunicação serial (placas embarcadas)
+sudo apt install -y minicom picocom usbutils i2c-tools
