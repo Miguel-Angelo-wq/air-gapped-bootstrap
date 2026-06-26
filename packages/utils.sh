@@ -4,6 +4,7 @@ sudo apt update
 sudo apt install -y wget gpg apt-transport-https
 sudo apt install -y zip unzip xsel xclip curl 
 sudo apt install -y tmux htop 
+sudo apt install -y flameshot tlp 
 
 #Navegação no terminal
 sudo apt install -y ranger

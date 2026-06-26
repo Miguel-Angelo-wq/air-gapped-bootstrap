@@ -1,8 +1,10 @@
 #!/bin/bash
-#USAGE: ./configurar_ambiente.sh 3.10.13
+#USAGE: ./configurar_ambiente.sh 3.10.13 meu_ambiente
 
 # Faz o script parar imediatamente se qualquer comando falhar
-set -e
+
+PYTHON_VERSION=$1
+VENV_NAME=$2
 
 # 1. Verificar se o parâmetro da versão do Python foi passado
 if [ -z "$1" ]; then
@@ -12,8 +14,6 @@ if [ -z "$1" ]; then
     exit 1
 fi
 
-PYTHON_VERSION=$1
-VENV_NAME="pdi"
 
 echo "=== Iniciando a verificação do ambiente ==="
 

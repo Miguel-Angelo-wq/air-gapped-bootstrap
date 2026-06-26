@@ -4,9 +4,7 @@ from ultralytics import YOLO
 
 
 
-def main():
-    WIDTH = 1920
-    HEIGHT = 1080
+def main(video_width = 1920, video_height = 1080):
     # 1. Verifica e exibe qual hardware está sendo usado
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     print("==============IMPORTANTE!!===============")
@@ -18,8 +16,8 @@ def main():
 
     # 3. Inicia a captura de vídeo (0 é o padrão)
     cap = cv2.VideoCapture(0)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, video_width)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, video_height)
 
     if not cap.isOpened():
         print("Erro: Não foi possível acessar a câmera.")

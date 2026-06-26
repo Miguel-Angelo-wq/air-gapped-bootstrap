@@ -1,39 +1,68 @@
 #!/bin/bash
+
+set -e
+
 echo "Começando a configuração..."
 
+PYENV_VENV_NAME="yolo_env"
 
-#=======Ferramentas importantes=======:
+
+#=======Utilitários importantes=======:
 ./packages/utils.sh
-#./packages/pyenv.sh
-#./packages/docker.sh
-#./packages/vscode.sh
+echo "Começando instalação e configuração de pyenv, docker e vscode"
+./packages/pyenv.sh 
+./packages/docker.sh
+./packages/vscode.sh
 
 
 #=======Ambientes vistuais Python=====:
 read -p "Qual a versão do python gostaria de utilizar? (Ex 3.10.20)" python_version
 
-./pyenv_environment/computer_vision_env.sh $python_version
+./pyenv_environment/computer_vision_env.sh $python_version $PYENV_VENV_NAME
 #./pyenv_environment/pdi_env.sh
 
-minha_variavel="false"
+git_configurado="false"
 
-read -p "Você deseja prosseguir? (y/n/s): " resposta
+read -p "Gostaria de configurar o git para poder clonar no github? (y/n/s): " conf_git
 
-if [[ "$resposta" =~ ^[YySs]$ ]]; then
-    minha_variavel="true"
-elif [[ "$resposta" =~ ^[Nn]$ ]]; then
-    minha_variavel="false"
+if [[ "$conf_git" =~ ^[YySs]$ ]]; then
+	./github/git_config.sh
+	./github/ssh-key_cfg.sh
+	./github/dotfiles.sh
+elif [[ "$conf_git" =~ ^[Nn]$ ]]; then
+	echo "Entendido. sem configuração no github por hora. "
 else
     echo "Opção inválida. Assumindo 'não'..."
-    minha_variavel="false"
 fi
 
-echo "-----------------------------------"
 
-if [[ "$minha_variavel" == "true" ]]; then
-    echo "Aviso: a variável é TRUE!"
-    
-else
-    echo "Aviso: a variável é FALSE!"
-    
+conf_cvat="n"
+if [[ "$conf_git" =~ ^[YySs]$ ]]; then
+	read -p "Gostaria de configurar cvat local? (y/n/s): " conf_cvat
 fi
+
+
+if [[ "$conf_cvat" =~ ^[YySs]$ ]]; then
+	./github/cvat_util.sh
+fi
+
+
+read -p "Gostaria de configurar o Zeal (para ver documentação de código localmente)? (y/n/s): " conf_zeal
+if [[ "$conf_zeal" =~ ^[YySs]$ ]]; then
+	./packages/zeal.sh
+fi
+
+download_models="n"
+read -p "Gostaria de baixar modelos .pt da ultralytics? (y/n/s): " download_models
+if [[ "$download_models" =~ ^[YySs]$ ]]; then
+	~/.pyenv/versions/$PYENV_VENV_NAME/bin/python3 ./pt_models/download_models_ultralytics.py
+fi
+
+
+tests="n"
+read -p "Gostaria de testar o uso da gpu? (y/n/s): " tests
+if [[ "$tests" =~ ^[YySs]$ ]]; then
+	~/.pyenv/versions/$PYENV_VENV_NAME/bin/python3 ./tests/test_model_and_gpu.py
+fi
+
+

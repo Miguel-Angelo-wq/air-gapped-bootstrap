@@ -1,4 +1,6 @@
-ssh-keygen -t ed25519 -C "seu_email@exemplo.com"
+EMAIL=$1
+
+ssh-keygen -t ed25519 -C $EMAIL
 
 # Inicia o ssh-agent em segundo plano
 eval "$(ssh-agent -s)"
@@ -6,7 +8,9 @@ eval "$(ssh-agent -s)"
 # Adiciona a sua chave privada ao agente
 ssh-add ~/.ssh/id_ed25519
 
-
-echo "copie essa chave pública e adicione no github"
+echo "===================="
+echo "ATENÇÃO!!"
+echo "Copie essa chave pública e adicione no github"
+echo "===================="
 cat ~/.ssh/id_ed25519.pub
-sleep 20
+read -p "Após executar essa tarefa, pressione [ENTER] para prosseguir" __

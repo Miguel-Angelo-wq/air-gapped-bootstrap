@@ -1,8 +1,6 @@
 #!/bin/bash
 
 # Interrompe a execução caso qualquer comando falhe
-set -e
-
 if [ -z "$1" ]; then
     echo "Erro: Você deve passar a versão do Python como parâmetro."
     echo "Uso: $0 <versao_do_python>"
@@ -11,7 +9,7 @@ if [ -z "$1" ]; then
 fi
 
 PYTHON_VERSION=$1
-VENV_NAME="yolo_env"
+VENV_NAME=$2
 
 echo "=== Configurando ambiente para Ultralytics ==="
 

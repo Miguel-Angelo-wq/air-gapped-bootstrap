@@ -15,5 +15,23 @@ rm -f packages.microsoft.gpg
 sudo apt update
 sudo apt install -y code
 
+
+echo "Instalando extensões essenciais para Visão Computacional..."
+
+# Python e ferramentas de Data Science/IA
+code --install-extension ms-python.python
+code --install-extension ms-toolsai.jupyter
+
+# C++ (muito usado com OpenCV de alta performance)
+code --install-extension ms-vscode.cpptools
+code --install-extension ms-vscode.cmake-tools
+code --install-extension twxs.cmake
+
+# Docker (útil para containers de ML)
+code --install-extension ms-azuretools.vscode-docker
+
+echo "Extensões instaladas com sucesso!"
+
+#Testando o vscode:
 echo "Testando vscode:"
 code 
