@@ -1,0 +1,4 @@
+#Abrir chat iterativo
+ollama run opencv-expert
+#ou
+./tmux_ollama.sh

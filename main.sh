@@ -65,4 +65,9 @@ if [[ "$tests" =~ ^[YySs]$ ]]; then
 	~/.pyenv/versions/$PYENV_VENV_NAME/bin/python3 ./tests/test_model_and_gpu.py
 fi
 
-
+ollama="n"
+read -p "Gostaria de instalar e configurar o ollama? (y/n/s): " ollama
+if [[ "$ollama" =~ ^[YySs]$ ]]; then
+	./Ollama/tmux_ollama.sh
+	./Ollama/ollama.sh
+fi
