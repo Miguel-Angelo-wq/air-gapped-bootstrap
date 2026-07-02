@@ -6,6 +6,9 @@ sudo apt install -y zip unzip xsel xclip curl
 sudo apt install -y tmux htop 
 sudo apt install -y flameshot tlp 
 
+#Camera
+sudo apt install v4l-utils
+
 #Navegação no terminal
 sudo apt install -y ranger
 sudo apt install -y fzf
