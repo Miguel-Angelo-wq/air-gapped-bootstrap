@@ -10,6 +10,7 @@ sudo apt install -y flameshot tlp
 sudo apt install v4l-utils
 
 #Navegação no terminal
+sudo apt install sc-im
 sudo apt install -y ranger
 sudo apt install -y fzf
 
