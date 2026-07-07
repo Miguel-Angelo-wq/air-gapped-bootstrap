@@ -1,12 +1,12 @@
 import cv2
 
-WIDTH = 1920
+WIDTH  = 1920
 HEIGHT = 1080
 
 
-def testar_camera():
+def testar_camera(video:int):
     # 1. Inicia a captura de vídeo (O índice 0 é a câmera padrão)
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(video)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
 
@@ -42,4 +42,4 @@ def testar_camera():
     cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    testar_camera()
+    testar_camera(video = 0)
