@@ -7,10 +7,10 @@ sudo apt install -y tmux htop
 sudo apt install -y flameshot tlp 
 
 #Camera
-sudo apt install v4l-utils
+sudo apt install -y v4l-utils
 
 #Navegação no terminal
-sudo apt install sc-im
+sudo apt install -y sc-im
 sudo apt install -y ranger
 sudo apt install -y fzf
 
