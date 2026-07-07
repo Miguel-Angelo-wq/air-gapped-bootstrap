@@ -8,11 +8,12 @@ PYENV_VENV_NAME="yolo_env"
 
 
 #=======Utilitários importantes=======:
-./packages/utils.sh
-echo "Começando instalação e configuração de pyenv, docker e vscode"
-./packages/pyenv.sh 
-./packages/docker.sh
-./packages/vscode.sh
+#./packages/utils.sh
+#echo "Começando instalação e configuração de pyenv, docker e vscode"
+#./packages/pyenv.sh 
+#./packages/docker.sh
+#TODO FIX THIS: ./packages/vscode.sh
+#You are trying to start Visual Studio Code as a super user which isnt recommended. If this was intended, please add the argument `--no-sandbox` and specify an alternate user data directory using the `--user-data-dir` argument.
 
 
 #=======Ambientes vistuais Python=====:
@@ -25,9 +26,12 @@ git_configurado="false"
 
 read -p "Gostaria de configurar o git para poder clonar no github? (y/n/s): " conf_git
 
+#TODO
+#spread these things apart. Git configuration should not be at the same batch as specific repositories
 if [[ "$conf_git" =~ ^[YySs]$ ]]; then
 	./github/git_config.sh
 	./github/ssh-key_cfg.sh
+	#TODO error in the alias creation
 	./github/dotfiles.sh
 elif [[ "$conf_git" =~ ^[Nn]$ ]]; then
 	echo "Entendido. sem configuração no github por hora. "
