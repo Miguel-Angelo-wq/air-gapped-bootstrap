@@ -3,6 +3,7 @@
 set -e
 
 #TODO include personal neovim configuration
+#TODO add rclone to choices
 echo "Começando a configuração..."
 
 PYENV_VENV_NAME="yolo_env"
