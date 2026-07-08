@@ -2,6 +2,7 @@
 
 set -e
 
+#TODO include personal neovim configuration
 echo "Começando a configuração..."
 
 PYENV_VENV_NAME="yolo_env"
