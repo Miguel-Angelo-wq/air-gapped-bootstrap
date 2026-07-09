@@ -3,9 +3,12 @@ sudo apt update
 #Utilitários comuns
 sudo apt install -y wget gpg apt-transport-https
 sudo apt install -y zip unzip xsel xclip curl 
-sudo apt install -y tmux htop tree
+sudo apt install -y tmux htop tree 
 sudo apt install -y flameshot tlp 
 sudo apt install -y pip
+
+#TODO: organize personal level packages
+sudo apt install -y redshift
 
 #Camera
 sudo apt install -y v4l-utils
