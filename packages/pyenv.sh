@@ -13,10 +13,11 @@ echo 'eval "$(pyenv init -)"' >> ~/.bashrc
 echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bashrc
 echo '======================================' >> ~/.bashrc
 
+source ~/.bashrc
+
 echo "Versão do pyenv:"
 pyenv --version
 
 echo "Versões do python disponíveis para instalação"
 pyenv install -l
 
-source ~/.bashrc
