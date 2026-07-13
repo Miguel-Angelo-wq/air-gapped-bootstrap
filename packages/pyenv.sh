@@ -14,6 +14,7 @@ echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bashrc
 echo '#======================================' >> ~/.bashrc
 
 source ~/.bashrc
+
 echo "Versão do pyenv:"
 pyenv --version
 
