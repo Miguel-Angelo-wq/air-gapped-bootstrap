@@ -6,7 +6,7 @@ sudo apt install -y zip unzip xsel xclip curl
 sudo apt install -y tmux htop tree 
 sudo apt install -y flameshot tlp 
 sudo apt install -y pip
-
+sudo apt install -y smartmontools
 #TODO: organize personal level packages
 sudo apt install -y redshift
 
