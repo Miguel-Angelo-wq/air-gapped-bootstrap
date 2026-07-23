@@ -11,7 +11,7 @@ sudo apt install -y smartmontools
 sudo apt install -y redshift
 
 #Camera
-sudo apt install -y v4l-utils
+sudo apt install -y v4l-utils ffmpeg
 
 #Navegação no terminal
 sudo apt install -y sc-im
