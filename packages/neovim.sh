@@ -8,3 +8,6 @@ rm nvim-linux-x86_64.appimage
 sudo ln -sf /opt/nvim-latest/usr/bin/nvim /usr/local/bin/nvim
 
 hash -r
+
+# Executa o Lazy sync em modo invisível e fecha logo depois de terminar
+nvim --headless "+Lazy! sync" +qa
