@@ -24,9 +24,11 @@ sudo mkdir -p /etc/systemd/system/ollama.service.d
 # Injeta as variáveis de ambiente necessárias
 echo "[Service]
 # Permite acesso externo (se você for acessar via SSH/outra máquina na rede isolada)
-Environment=\"OLLAMA_HOST=0.0.0.0:11434\"
-# Mantém o modelo sempre na RAM/VRAM para respostas instantâneas no editor
-Environment=\"OLLAMA_KEEP_ALIVE=-1\"" | sudo tee /etc/systemd/system/ollama.service.d/override.conf > /dev/null
+Environment=\"OLLAMA_HOST=0.0.0.0:11434\"" | sudo tee /etc/systemd/system/ollama.service.d/override.conf > /dev/null
+
+#echo "[Service]
+## Mantém o modelo sempre na RAM/VRAM para respostas instantâneas no editor
+#Environment=\"OLLAMA_KEEP_ALIVE=-1\"" | sudo tee /etc/systemd/system/ollama.service.d/override.conf > /dev/null
 
 # Recarrega o systemd e reinicia o serviço do Ollama
 sudo systemctl daemon-reload
