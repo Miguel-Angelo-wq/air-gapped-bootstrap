@@ -1,11 +1,15 @@
-#cloning dotfiles repository:
-git clone --bare git@github.com:dev3mctech/dotfiles_mctech.git $HOME/.dotfiles
+# cloning dotfiles repository:
+git clone --bare git@github.com:dev3mctech/dotfiles_mctech.git "$HOME/.dotfiles"
 
-#temporary alias:
-CONFIG_DOTFILES='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-$CONFIG_DOTFILES config --local status.showUntrackedFiles no
+# criando uma função em vez de usar uma variável de string:
+config_dotfiles() {
+    git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" "$@"
+}
 
-#spread files through the filesystem
-$CONFIG_DOTFILES checkout
+# usando a função:
+config_dotfiles config --local status.showUntrackedFiles no
+
+# spread files through the filesystem
+config_dotfiles checkout
 
 echo "Repositório dotfiles configurado!"
