@@ -9,8 +9,16 @@ VENV_NAME=$2
 # 1. Verificar se o parâmetro da versão do Python foi passado
 if [ -z "$1" ]; then
     echo "Erro: Você deve passar a versão do Python como parâmetro."
-    echo "Uso: $0 <versao_do_python>"
-    echo "Exemplo: $0 3.11.5"
+    echo "Uso: $0 <versao_do_python> <venv_name>"
+    echo "Exemplo: $0 3.10.13"
+    exit 1
+fi
+
+
+if [ -z "$2" ]; then
+    echo "Erro: Você deve passar a versão do Python como parâmetro."
+    echo "Uso: $0 <versao_do_python> <venv_name>"
+    echo "Exemplo: $0 3.10.13"
     exit 1
 fi
 

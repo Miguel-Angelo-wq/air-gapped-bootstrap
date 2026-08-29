@@ -1,5 +1,14 @@
 EMAIL=$1
 
+
+if [ -z "$1" ]; then
+    echo "Erro: Você deve passar um email para geração da chave como parâmetro."
+    echo "Uso: $0 <email> "
+    echo "Exemplo: $0 dev3@mct4.com.br"
+    exit 1
+fi
+
+
 ssh-keygen -t ed25519 -C $EMAIL
 
 # Inicia o ssh-agent em segundo plano

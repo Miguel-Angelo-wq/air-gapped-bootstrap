@@ -4,25 +4,19 @@ sudo apt update
 sudo apt install -y wget gpg apt-transport-https
 sudo apt install -y zip unzip xsel xclip curl 
 sudo apt install -y tmux htop tree 
-sudo apt install -y flameshot tlp 
 sudo apt install -y pip
 sudo apt install -y smartmontools
-#TODO: organize personal level packages
-sudo apt install -y redshift
 
 #Camera
 sudo apt install -y v4l-utils ffmpeg
 
 #Navegação no terminal
-sudo apt install -y sc-im
 sudo apt install -y ranger
-sudo apt install -y fzf
 
 #Documentação
 sudo apt install -y zeal
 
 #Editor de texto
-sudo apt install -y neovim
 sudo apt install -y luarocks
 sudo apt install -y nodejs npm 
 sudo apt install -y python3-neovim
