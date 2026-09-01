@@ -6,12 +6,14 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 
 curl https://pyenv.run | bash
 
-echo '========Pyenv Configuration============' >> ~/.bashrc
+echo '#========Pyenv Configuration============' >> ~/.bashrc
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(pyenv init -)"' >> ~/.bashrc
 echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bashrc
-echo '======================================' >> ~/.bashrc
+echo '#======================================' >> ~/.bashrc
+
+source ~/.bashrc
 
 echo "Versão do pyenv:"
 pyenv --version
@@ -19,4 +21,3 @@ pyenv --version
 echo "Versões do python disponíveis para instalação"
 pyenv install -l
 
-source ~/.bashrc

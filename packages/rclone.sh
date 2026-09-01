@@ -1,7 +1,7 @@
 sudo -v ; curl https://rclone.org/install.sh | sudo bash
 
 
-curl -O https://downloads.rclone.org/rclone-current-linux-amd64.zip
+curl -fLO https://downloads.rclone.org/rclone-current-linux-amd64.zip
 
 unzip rclone-current-linux-amd64.zip
 

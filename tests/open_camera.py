@@ -1,14 +1,13 @@
 import cv2
-
-WIDTH  = 1920
-HEIGHT = 1080
+from time import time
 
 
-def testar_camera(video:int):
+
+def testar_camera(video:int, width, height):
     # 1. Inicia a captura de vídeo (O índice 0 é a câmera padrão)
     cap = cv2.VideoCapture(video)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
 
     # 2. Verifica se o OpenCV conseguiu comunicação com o hardware
     if not cap.isOpened():
@@ -20,6 +19,8 @@ def testar_camera(video:int):
 
     # 3. Loop infinito para ler frame a frame
     while True:
+        start_time = time()
+
         # ret (booleano) indica se o frame foi lido corretamente
         # frame é a matriz de imagem em si
         ret, frame = cap.read()
@@ -36,10 +37,44 @@ def testar_camera(video:int):
         if cv2.waitKey(1) & 0xFF == ord('q'):
             print("Encerrando teste...")
             break
+        print(1/(time() - start_time))
 
     # 6. Boas práticas: liberar a câmera e destruir as janelas criadas
     cap.release()
     cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    testar_camera(video = 0)
+
+    import argparse
+    parser = argparse.ArgumentParser(description="Run open camera simple test")
+
+    parser.add_argument(
+        '--width',
+        type=int, 
+        default=1920, 
+        help='Width of the frame capture. Default=1920'
+    )
+    parser.add_argument(
+        '--height',
+        type=int, 
+        default=1080, 
+        help='Height of the frame capture. Default=1080'
+    )
+
+    parser.add_argument(
+        '--source', '-s',
+        type=str, 
+        default=2, 
+        help='image source path'
+    )
+
+    args = parser.parse_args()
+    testar_camera(
+        video = args.source,
+        width=args.width,
+        height=args.height
+    )
+
+
+
+
