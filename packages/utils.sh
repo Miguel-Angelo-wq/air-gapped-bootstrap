@@ -25,6 +25,7 @@ sudo apt install -y python3-neovim
 sudo apt install -y make ninja-build gdb valgrind clang-format
 sudo apt install -y libopencv-dev g++ cmake
 sudo apt install -y libgtest-dev clang-tidy
+sudo apt install -y clangd
 
 #Ferramentas de Rede
 sudo apt install -y net-tools nmap openssh-server sshpass
