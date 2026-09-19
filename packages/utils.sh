@@ -4,7 +4,7 @@ sudo apt update
 sudo apt install -y wget gpg apt-transport-https
 sudo apt install -y zip unzip xsel xclip curl 
 sudo apt install -y tmux htop tree 
-sudo apt install -y pip
+sudo apt install -y pip pipx
 sudo apt install -y smartmontools
 
 #Camera
@@ -15,6 +15,7 @@ sudo apt install -y ranger
 
 #Documentação
 sudo apt install -y zeal
+pipx install tldr
 
 #Editor de texto
 sudo apt install -y luarocks
@@ -31,3 +32,4 @@ sudo apt install -y net-tools nmap openssh-server sshpass
 
 #Comunicação serial (placas embarcadas)
 sudo apt install -y minicom picocom usbutils i2c-tools
+
