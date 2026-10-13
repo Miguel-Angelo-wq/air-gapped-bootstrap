@@ -16,6 +16,8 @@ sudo apt install -y ranger
 #Documentação
 sudo apt install -y zeal
 pipx install tldr
+pipx install netron #analisar modelos .onnx (rknn e .pt funcionam, mas não são tão legíveis)
+#netron seu_modelo.onnx
 
 #Editor de texto
 sudo apt install -y luarocks
