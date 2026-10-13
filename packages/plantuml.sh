@@ -25,10 +25,10 @@ else
 fi
 
 #============Graphviz====================
-sudo apt install graphviz
+sudo apt install -y graphviz
 #========================================
 
-curl -O https://github.com/plantuml/plantuml/releases/download/v1.2026.8/plantuml-1.2026.8.jar 
+wget https://github.com/plantuml/plantuml/releases/download/v1.2026.8/plantuml-1.2026.8.jar 
 
 mv plantuml-1.2026.8.jar ~/.local/bin/plantuml.jar
 
