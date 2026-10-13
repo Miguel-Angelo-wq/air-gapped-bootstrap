@@ -7,6 +7,10 @@ sudo apt install -y tmux htop tree
 sudo apt install -y pip pipx
 sudo apt install -y smartmontools
 
+#Mídia
+sudo apt install mpv #vídeos
+sudo apt install feh #imagens
+
 #Camera
 sudo apt install -y v4l-utils ffmpeg
 
@@ -19,12 +23,14 @@ pipx install tldr
 pipx install netron #analisar modelos .onnx (rknn e .pt funcionam, mas não são tão legíveis)
 #netron seu_modelo.onnx
 
-#Editor de texto
+#Editor de texto (para neovim)
 sudo apt install -y luarocks
-sudo apt install -y nodejs npm 
 sudo apt install -y python3-neovim
 
-#C/C++
+#Node js
+sudo apt install -y nodejs npm 
+
+#C/C++ 
 sudo apt install -y make ninja-build gdb valgrind clang-format
 sudo apt install -y libopencv-dev g++ cmake
 sudo apt install -y libgtest-dev clang-tidy
@@ -35,4 +41,3 @@ sudo apt install -y net-tools nmap openssh-server sshpass
 
 #Comunicação serial (placas embarcadas)
 sudo apt install -y minicom picocom usbutils i2c-tools
-
