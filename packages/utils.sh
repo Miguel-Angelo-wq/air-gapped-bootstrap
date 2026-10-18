@@ -41,3 +41,6 @@ sudo apt install -y net-tools nmap openssh-server sshpass
 
 #Comunicação serial (placas embarcadas)
 sudo apt install -y minicom picocom usbutils i2c-tools
+
+#Montar repositório sync no host
+sudo apt install -y sshfs
