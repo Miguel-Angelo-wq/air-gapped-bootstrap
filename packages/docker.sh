@@ -1,3 +1,5 @@
+#!/bin/bash
+
 echo "Começando instalação do docker..."
 # 1. Remova versões antigas ou conflitantes (caso existam)
 sudo apt-get remove -y docker docker-engine docker.io containerd runc
@@ -26,22 +28,24 @@ echo "Instalação do Docker Finalizada!"
 
 echo "configurando o sudo..."
 
-# 1. Crie o grupo docker (pode já existir)
-sudo groupadd docker
+# 1. Crie o grupo docker (o pacote docker-ce normalmente já cria)
+getent group docker >/dev/null || sudo groupadd docker
 
 # 2. Adicione o seu usuário atual ao grupo docker
 sudo usermod -aG docker $USER
 
-# 3. Ative as alterações do grupo (ou faça logoff e login novamente)
-newgrp docker
+# 3. As alterações do grupo só valem após logoff/login.
+# NÃO usar "newgrp docker" aqui: ele abre um novo shell interativo e
+# trava a execução do script (o main.sh nunca continuava).
+echo "Faça logoff/login para usar o docker sem sudo."
 
 
 echo "Versão do docker..."
-docker --version
-docker compose version
+sudo docker --version
+sudo docker compose version
 
 echo "Testando docker..."
-docker run hello-world
+sudo docker run hello-world
 
 
 

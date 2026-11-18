@@ -6,6 +6,6 @@ sem acesso à internet
 git clone git@github.com:dev3mctech/air-gapped-bootstrap.git
 cd air-gapped-bootstrap
 chmod +x main.sh
-sudo ./main.sh
+./main.sh   # NÃO use sudo: o script pede a senha quando precisa
 ```
 

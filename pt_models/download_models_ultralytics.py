@@ -6,7 +6,7 @@ def baixar_modelos_yolov8():
     modelos = [
         "yolov8n.pt",
         "yolov8s.pt",
-        "yolov8m.pt"
+        "yolov8m.pt",
         "yolov8l.pt"
     ]
     
