@@ -1,3 +1,5 @@
+#!/bin/bash
+
 echo "Instalando o Zeal..."
 sudo apt update
 sudo apt install -y zeal

@@ -1,21 +1,17 @@
-sudo -v ; curl https://rclone.org/install.sh | sudo bash
+#!/bin/bash
 
+# O instalador oficial já baixa o binário, instala em /usr/bin e instala a man page.
+# Ele retorna código 3 quando a versão mais recente já está instalada (não é erro).
+sudo -v
+curl -fsSL https://rclone.org/install.sh | sudo bash
+status=${PIPESTATUS[1]}
 
-curl -fLO https://downloads.rclone.org/rclone-current-linux-amd64.zip
+if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then
+    echo "Falha na instalação do rclone (código $status)."
+    exit "$status"
+fi
 
-unzip rclone-current-linux-amd64.zip
-
-cd rclone-*-linux-amd64
-
-
-sudo cp rclone /usr/bin/
-sudo chown root:root /usr/bin/rclone
-sudo chmod 755 /usr/bin/rclone
-
-
-sudo mkdir -p /usr/local/share/man/man1
-sudo cp rclone.1 /usr/local/share/man/man1/
-sudo mandb
+rclone version
 
 #rclone configuration
 #rclone config

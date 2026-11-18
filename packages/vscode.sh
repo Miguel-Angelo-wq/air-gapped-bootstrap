@@ -1,3 +1,5 @@
+#!/bin/bash
+
 sudo apt update
 sudo apt install -y wget gpg apt-transport-https
 
@@ -32,6 +34,6 @@ code --install-extension ms-azuretools.vscode-docker
 
 echo "Extensões instaladas com sucesso!"
 
-#Testando o vscode:
+#Testando o vscode (sem abrir a janela):
 echo "Testando vscode:"
-code 
+code --version

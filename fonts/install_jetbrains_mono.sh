@@ -1,16 +1,19 @@
+#!/bin/bash
+
 # Cria o diretório de fontes local, caso não exista
 mkdir -p ~/.local/share/fonts
 
 # Baixa a fonte (exemplo com a JetBrainsMono Nerd Font)
-wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+TMP_DIR="$(mktemp -d)"
+wget -O "$TMP_DIR/JetBrainsMono.zip" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
 
-# Descompacta na pasta de fontes
-unzip JetBrainsMono.zip -d ~/.local/share/fonts
+# Descompacta numa subpasta própria (-o sobrescreve sem perguntar ao reinstalar)
+unzip -o "$TMP_DIR/JetBrainsMono.zip" -d ~/.local/share/fonts/JetBrainsMono
 
 # Atualiza o cache de fontes do sistema
-fc-cache -fv
+fc-cache -f
 
 # Limpa o arquivo zip baixado
-rm JetBrainsMono.zip
+rm -rf "$TMP_DIR"
 
-echo "Fonte baixada com sucesso! Selecione a fonte correta na confgiguração do seu terminal."
+echo "Fonte baixada com sucesso! Selecione a fonte correta na configuração do seu terminal."

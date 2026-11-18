@@ -1,4 +1,6 @@
-echo "Instalando gerenciador de pactes python uv"
+#!/bin/bash
+
+echo "Instalando gerenciador de pacotes python uv"
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-uv --version
+"$HOME/.local/bin/uv" --version

@@ -1,4 +1,4 @@
 #Abrir chat iterativo
 ollama run opencv-expert
 #ou
-./tmux_ollama.sh
+./Ollama/tmux_ollama.sh   (abre nvim + ollama lado a lado)

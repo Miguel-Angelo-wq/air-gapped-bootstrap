@@ -26,5 +26,9 @@ if [ $? != 0 ]; then
   tmux select-pane -t $SESSION -L
 fi
 
-# Anexa à sessão
-tmux attach-session -t $SESSION
+# Anexa à sessão (ou troca para ela, se já estiver dentro do tmux)
+if [ -n "$TMUX" ]; then
+  tmux switch-client -t $SESSION
+else
+  tmux attach-session -t $SESSION
+fi

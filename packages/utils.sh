@@ -1,15 +1,19 @@
+#!/bin/bash
+
 sudo apt update
 
 #Utilitários comuns
 sudo apt install -y wget gpg apt-transport-https
 sudo apt install -y zip unzip xsel xclip curl 
 sudo apt install -y tmux htop tree 
-sudo apt install -y pip pipx
+sudo apt install -y python3-pip pipx
+# Coloca ~/.local/bin no PATH (onde o pipx instala os executáveis)
+pipx ensurepath
 sudo apt install -y smartmontools
 
 #Mídia
-sudo apt install mpv #vídeos
-sudo apt install feh #imagens
+sudo apt install -y mpv #vídeos
+sudo apt install -y feh #imagens
 
 #Camera
 sudo apt install -y v4l-utils ffmpeg
@@ -17,8 +21,7 @@ sudo apt install -y v4l-utils ffmpeg
 #Navegação no terminal
 sudo apt install -y ranger
 
-#Documentação
-sudo apt install -y zeal
+#Documentação (zeal é instalado em packages/zeal.sh)
 pipx install tldr
 pipx install netron #analisar modelos .onnx (rknn e .pt funcionam, mas não são tão legíveis)
 #netron seu_modelo.onnx

@@ -1,10 +1,13 @@
+#!/bin/bash
+
 sudo apt update
 
 sudo apt install -y flameshot tlp 
-sudo apt install -y redshift
+# redshift só funciona em X11 (no Wayland use a "Luz noturna" do sistema)
+[ "$XDG_SESSION_TYPE" = "x11" ] && sudo apt install -y redshift
 sudo apt install -y sc-im
 sudo apt install -y fzf
-sudo apt install wl-clipboard
+# wl-clipboard só é útil no Wayland (no X11 usamos xsel/xclip do utils.sh)
+[ "$XDG_SESSION_TYPE" = "wayland" ] && sudo apt install -y wl-clipboard
 
-sudo apt install mpv #video player
 pipx install ytm-player #youtube-music terminal client

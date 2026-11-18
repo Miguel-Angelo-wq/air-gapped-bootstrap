@@ -37,30 +37,22 @@ sudo systemctl restart ollama
 echo "Aguardando o daemon inicializar..."
 sleep 5
 
-# 3. Criação do Modelfile local
-echo "[3/5] Gerando o Modelfile do especialista em PDI..."
-cat << 'EOF' > Modelfile.cv
-FROM qwen2.5-coder:7b
-PARAMETER temperature 0.2
-SYSTEM """
-Você é um engenheiro especialista em Visão Computacional. 
-Sua especialidade absoluta é a biblioteca opencv-python (cv2) e otimização de arrays com numpy.
-Forneça soluções diretas, sem introduções longas. 
-Escreva código Python otimizado para performance. Quando relevante, sugira abordagens vetorizadas ao invés de loops.
-Assuma que o usuário tem conhecimentos avançados em arquiteturas de IA e PDI.
-"""
-EOF
+# 3. Modelfile do especialista em PDI (fica versionado em Ollama/Modelfile.cv)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+MODELFILE="$SCRIPT_DIR/Modelfile.cv"
+echo "[3/5] Usando o Modelfile $MODELFILE..."
+if [ ! -f "$MODELFILE" ]; then
+    echo "Erro: $MODELFILE não encontrado."
+    exit 1
+fi
 
 # 4. Download do Modelo Base
 echo "[4/5] Baixando os pesos do modelo (Isso pode demorar dependendo da internet)..."
-ollama pull qwen2.5-coder:7b
+ollama pull "$(awk '/^FROM/ {print $2}' "$MODELFILE")"
 
 # 5. Criação do Modelo Especialista
 echo "[5/5] Construindo o modelo 'opencv-expert'..."
-ollama create opencv-expert -f Modelfile.cv
-
-# Limpeza
-rm Modelfile.cv
+ollama create opencv-expert -f "$MODELFILE"
 
 echo "========================================================"
 echo "Setup Concluído!"

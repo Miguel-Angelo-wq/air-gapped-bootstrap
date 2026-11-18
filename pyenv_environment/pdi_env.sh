@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 #USAGE: ./configurar_ambiente.sh 3.10.13 meu_ambiente
 
 # Faz o script parar imediatamente se qualquer comando falhar
@@ -10,15 +11,15 @@ VENV_NAME=$2
 if [ -z "$1" ]; then
     echo "Erro: Você deve passar a versão do Python como parâmetro."
     echo "Uso: $0 <versao_do_python> <venv_name>"
-    echo "Exemplo: $0 3.10.13"
+    echo "Exemplo: $0 3.10.13 yolo_env"
     exit 1
 fi
 
 
 if [ -z "$2" ]; then
-    echo "Erro: Você deve passar a versão do Python como parâmetro."
+    echo "Erro: Você deve passar o nome do ambiente virtual como parâmetro."
     echo "Uso: $0 <versao_do_python> <venv_name>"
-    echo "Exemplo: $0 3.10.13"
+    echo "Exemplo: $0 3.10.13 yolo_env"
     exit 1
 fi
 

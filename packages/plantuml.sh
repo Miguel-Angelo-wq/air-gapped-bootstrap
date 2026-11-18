@@ -30,7 +30,17 @@ sudo apt install -y graphviz
 
 wget https://github.com/plantuml/plantuml/releases/download/v1.2026.8/plantuml-1.2026.8.jar 
 
+mkdir -p ~/.local/bin
 mv plantuml-1.2026.8.jar ~/.local/bin/plantuml.jar
+
+# Cria o comando "plantuml" que chama o .jar
+cat > ~/.local/bin/plantuml << 'EOF'
+#!/bin/bash
+exec java -jar "$HOME/.local/bin/plantuml.jar" "$@"
+EOF
+chmod +x ~/.local/bin/plantuml
+
+echo "PlantUML instalado. Teste com: plantuml -version"
 
 
 
