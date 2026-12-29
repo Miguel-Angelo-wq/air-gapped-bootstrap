@@ -10,7 +10,7 @@ set -euo pipefail
 # Alias do ~/.ssh/config e pasta remota (relativa ao $HOME da placa).
 #Configure as variáveis de ambiente ou configure chave ssh e mude "rock4d" 
 #Munde rknnSync para seu repositório na raiz da placa
-SSH_HOST="${BOARD_SSH_HOST:-rock4d}"
+SSH_HOST="${BOARD_SSH_HOST:-orangepi@192.168.1.16}"
 BOARD_REMOTE_DIR="${BOARD_REMOTE_DIR:-rknnSync}"
 # =============================================================================
 
